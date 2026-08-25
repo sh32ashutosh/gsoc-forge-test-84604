@@ -2,9 +2,11 @@ export function add(a: number, b: number): number {
   return a + b;
 }
 
-// BUG: no validation for empty/null input
 export function greet(name: string): string {
-  return `Hello, ${name}!`;
+  if (!name || name.trim().length === 0) {
+    throw new Error('Name cannot be empty');
+  }
+  return `Hello, ${name.trim()}!`;
 }
 
 export class Calculator {
